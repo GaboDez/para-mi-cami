@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You ❤️‍🩹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:ital,wght@1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color-1: #fff0f3;
+            --bg-color-2: #ffdde1;
+            --envelope-color: #ffb7c5;
+            --flap-color: #ff9aa2;
+            --heart-red: #ff4d6d;
+            --flash-yellow: #FFD700;
+            --flash-red: #e53935;
+        }
+
+        /* Optimizamos el scroll para móvil */
+        html { scroll-behavior: smooth; }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, var(--bg-color-1) 0%, var(--bg-color-2) 100%);
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* --- DECORACIÓN --- */
+        .bg-decor {
+            position: fixed;
+            top: -10%;
+            z-index: -1;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* --- TÍTULO RESPONSIVO --- */
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.2rem, 10vw, 4rem); /* Se ajusta solo al tamaño de pantalla */
+            color: #7209b7;
+            margin: 20px 0 40px 0;
+            text-align: center;
+            text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8);
+        }
+
+        /* --- SOBRE (Ajustado para móvil) --- */
+        .wrapper {
+            position: relative;
+            width: 280px; /* Un poco más angosto para asegurar que entre en cualquier móvil */
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .envelope-box {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            cursor: pointer;
+        }
+
+        .envelope-back { 
+            position: absolute; bottom: 0; width: 100%; height: 100%; 
+            background: #f08080; border-radius: 0 0 10px 10px; z-index: 1; 
+        }
+        
+        .flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 140px solid transparent; border-right: 140px solid transparent;
+            border-top: 90px solid var(--flap-color); transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 5;
+        }
+
+        .tulips-img {
+            position: absolute; bottom: 20px; left: 50%; width: 240px; 
+            height: auto; transform: translateX(-50%) scale(0); opacity: 0; z-index: 2;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .envelope-front {
+            position: absolute; bottom: 0; width: 100%; height: 100%;
+            background: var(--envelope-color); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 100% 0);
+            border-radius: 0 0 10px 10px; z-index: 4;
+        }
+
+        .heart-stamp {
+            position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+            width: 50px; height: 50px; background: var(--heart-red); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; color: white;
+            font-size: 24px; z-index: 11; animation: pulse 1.5s infinite;
+        }
+
+        /* --- ANIMACIÓN MÓVIL (Menos salto para no salirse) --- */
+        .wrapper.open .flap { transform: rotateX(180deg); z-index: 0; }
+        .wrapper.open .heart-stamp { opacity: 0; }
+        .wrapper.open .tulips-img { 
+            opacity: 1; 
+            transform: translateX(-50%) translateY(-180px) scale(1); 
+        }
+
+        /* --- FLASH --- */
+        .flash-symbol {
+            width: 65px; height: 65px; background: var(--flash-red);
+            border: 3px solid var(--flash-yellow); border-radius: 50%;
+            cursor: pointer; display: flex; justify-content: center;
+            align-items: center; font-size: 35px; z-index: 10;
+        }
+
+        /* --- CARTA (Ancho ajustable) --- */
+        .confession-card {
+            width: 95%; /* Usa casi todo el ancho en móviles */
+            max-width: 550px; 
+            background: #ffffff; 
+            padding: 25px; /* Menos padding en móvil para ganar espacio */
+            margin: 30px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+            display: none;
+            animation: fadeIn 1s ease;
+            box-sizing: border-box;
+        }
+
+        .confession-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-style: italic;
+            line-height: 1.6;
+            color: #4a4a4a;
+            white-space: pre-line;
+            font-size: 0.95rem; /* Letra un poquito más pequeña para que no sea eterno el scroll */
+            text-align: left;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; } }
+        @keyframes pulse { 0% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.1); } 100% { transform: translateX(-50%) scale(1); } }
+
+        .instruction { 
+            margin: 10px 0; color: #b5838d; 
+            font-weight: bold; font-size: 0.7rem; 
+            text-transform: uppercase; letter-spacing: 1px; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="main-title">For You ❤️‍🩹</h1>
+
+    <div class="wrapper" id="envelopeWrapper" onclick="toggleEnvelope()">
+        <div class="envelope-box">
+            <div class="flap"></div>
+            <div class="heart-stamp">❤</div>
+            <img src="tulipanes.jpg" class="tulips-img" alt="Tulipanes">
+            <div class="envelope-front"></div>
+            <div class="envelope-back"></div>
+        </div>
+        <div class="instruction">Toca el corazón</div>
+    </div>
+
+    <div class="flash-symbol" onclick="showLetter()">⚡</div>
+    <div class="instruction">Presiona el rayo</div>
+
+    <div class="confession-card" id="letterCard">
+        <div class="confession-text">
+            Hola espero que te guste esto me desvele toda la noche haciendolo jeje lo hice
+con cariño.
+
+Mientras lo hacia no paraba de pensar en las cosas malas que hice y de cuan 
+arrepentido estoy y en cuanto te afectaron y para ser sincero nose cuanto 
+te eh descuidado y me aterra pensar en que ya no me veas con los mismos ojos
+y quieras nose hacer eso que no quiero mencionar... se que me equivoco y no soy
+perfecto obvio trato de hacer las cosas bien y perfectas pero suelo equivocarme
+mucho.. te escribo esto con el corazon y se que no hemos estado hablando por una
+semana y media y te eh extrañado como no tienes idea y se que lo que hice te 
+lastimo y sinceramente hay momentos en los que quisiera volver a ese momento y a
+muchos otros y hacer las cosas difetentes o haber dicho las palabras correctas.
+Te quiero mucho y espero que lo sepas no podré tener todo ni darte todo aunque
+quiero hacerlo y es por eso que aveces prefiero ahorrarme lo que tengo si es para
+comprarte algo que te guste y puede que no te lleve rosas todos los dias pero oro
+para que cada dia te vaya bien y para que tengas paz y estes tranquila y cuando
+tengo algo te compro lo que pueda o aveces te lo hago algo en casa como aquellos 
+brownies y aquella empanada y es que a tu lado eh descubierto que puedo hacer cosas
+que no crei que haria nunca por alguien y que disfrutara hacerlo, lo que quiero
+decir es que me has hecho una mejor persona en muchos aspectos me devolviste una 
+sonrisa que no mostraba en años me diste una motivacion para ser mejor todos los
+dias y por sobre todo me salvaste la vida... tengo dos secretos grandes en mi vida
+te prometo que te lo dire por ahora solo puedo decirte que el primero es igual a lo
+que viviste.. y el segundo tiene que ver con un 3/6/2025 y es que aquel dia de no
+ser por lo que hiciste yo no estaría aqui.
+Te convertiste el la persona mas especial en mi vida y si te preguntas porque me
+pongo ansioso por verte siempre es porque me enamoré muy profundamente de ti y
+citando a Winie pooh "Que suerte tengo de tener a alguien que haga que las
+despedidas sean tan dificiles"
+Perdoname porfavor por las veces en que te fallé y como dije se que no soy 
+perfecto y me equivoco pero aprendo o intento aprender de mis errores y me ezfuerzo
+y trato de mejorar y no solo por mi sino tambien por ti, talvez no te lo eh dicho 
+pero a tu lado sigo aprendiendo como ser un buen novio para ti porque aunque no 
+siemrpe pueda comprenderte quiero escucharte y se que aquella tarde no demostré eso
+pero te prometo que ya aprendí y que esta vez hare las cosas diferentes por ti..
+no quiero que te vayas hay cosas que aun quiero hacer contigo y se que las cosas 
+no siempre se alinean y surgen imprevistos pero soy paciente porque se y estoy
+seguro que quiero hacer esas cosas contigo y es que conocerte ha sido lo mejor que 
+me paso y lo digo sin miedo a la funa eh jaja. Soy conciente de lo que escribo por
+eso y es por eso mismo que lo escribo porque estoy muy seguro de mis palabras y 
+como te lo dije una vez, no me importa escribir biblias enteras porque se que las
+escribo para la chica que quiero y amo y decidí esta vez hacerlo de una manera 
+diferente con algo que se hacer y no me importo quedarme toda la noche y parte
+del dia haciendolo y la verdad me diverti porque aparte de pensar en mis fallos 
+tambien pense mucho en los buenos momentos y en la sencacion que siento cuando 
+estoy contigo y es que eso fue una gran motivacion para hacer esta pagina que 
+espero te guste.
+Espero tu respuesta cuando puedas si te quiero mil veces mil❤️
+
+        					         Con Cariño: El Loquito😁 
+            </div>
+    </div>
+
+    <script>
+        function createDecor() {
+            const emojis = ['🌷', '✨', '💖', '🌸'];
+            const decor = document.createElement('div');
+            decor.className = 'bg-decor';
+            decor.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            decor.style.left = Math.random() * 100 + 'vw';
+            decor.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(decor);
+            setTimeout(() => decor.remove(), 5000);
+        }
+        setInterval(createDecor, 500);
+
+        function toggleEnvelope() {
+            document.getElementById('envelopeWrapper').classList.toggle('open');
+        }
+
+        function showLetter() {
+            const card = document.getElementById('letterCard');
+            card.style.display = 'block';
+            // Pequeño truco para que el scroll no sea brusco en móviles
+            setTimeout(() => {
+                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
